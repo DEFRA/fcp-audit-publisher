@@ -1,6 +1,6 @@
 {
   "name": "@defra/fcp-audit-publisher",
-  "version": "1.0.16",
+  "version": "1.0.17",
   "description": "A library to validate and/or publish FCP Audit events to the FCP Audit service.",
   "main": "./dist/index.cjs",
   "exports": {
@@ -55,6 +55,6 @@
     "@aws-sdk/client-sns": ">=3"
   },
   "overrides": {
-    "minimatch": "11.0.3"
+    "minimatch": "11.0.9"
   }
 }
