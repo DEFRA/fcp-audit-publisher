@@ -1,6 +1,6 @@
 {
   "name": "@defra/fcp-audit-publisher",
-  "version": "1.0.18",
+  "version": "1.0.19",
   "description": "A library to validate and/or publish FCP Audit events to the FCP Audit service.",
   "main": "./dist/index.cjs",
   "exports": {
@@ -10,14 +10,18 @@
     }
   },
   "scripts": {
-    "lint": "eslint",
-    "lint:fix": "eslint --fix",
+    "lint": "eslint . && npm run format:check",
+    "lint:fix": "eslint . --fix && npm run format",
     "build": "tsup",
     "test": "npm run build && vitest run --coverage",
     "test:watch": "vitest",
     "prepare": "npm run setup:husky",
     "setup:husky": "node -e \"try { (await import('husky')).default() } catch (e) { if (e.code !== 'ERR_MODULE_NOT_FOUND') throw e }\" --input-type module",
-    "check:synthetic-ids": "sfd-id-check --staged"
+    "check:synthetic-ids": "sfd-id-check --staged",
+    "format": "prettier --log-level warn --write .",
+    "format:check": "prettier --check .",
+    "knip": "knip --treat-config-hints-as-errors",
+    "check": "npm run lint && npm run knip"
   },
   "repository": {
     "type": "git",
@@ -41,10 +45,13 @@
   "homepage": "https://github.com/DEFRA/fcp-audit-publisher#readme",
   "devDependencies": {
     "@vitest/coverage-v8": "4.1.12",
-    "eslint": "10.13.0",
+    "@vitest/eslint-plugin": "1.6.28",
+    "eslint": "10.16.0",
     "fcp-sfd-core": "github:DEFRA/fcp-sfd-core#95f58ade56b2d0dd0f15bdcba6a5f37a54bcc939",
     "husky": "9.1.7",
-    "neostandard": "0.14.1",
+    "knip": "6.55.0",
+    "neostandard": "0.14.2",
+    "prettier": "3.10.2",
     "tsup": "8.5.0",
     "vitest": "4.1.12"
   },
@@ -53,8 +60,5 @@
   },
   "peerDependencies": {
     "@aws-sdk/client-sns": ">=3"
-  },
-  "overrides": {
-    "minimatch": "11.0.9"
   }
 }
