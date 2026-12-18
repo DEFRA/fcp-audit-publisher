@@ -110,16 +110,16 @@ Throws an `Error` if the config is invalid or if the event is invalid after defa
 
 ### Config reference
 
-| Option | Type | Required | Description |
-|---|---|---|---|
-| `snsClient` | `SNSClient` | Yes | A pre-constructed AWS SDK `SNSClient` instance. The caller owns its lifecycle |
-| `sns.topicArn` | string | Yes | ARN of the SNS topic to publish to |
-| `version` | string | No | Default event schema version. Overridden by the event's own `version` field |
-| `application` | string | No | Default application name. Overridden by the event's own `application` field |
-| `component` | string | No | Default component name. Overridden by the event's own `component` field |
-| `environment` | string | No | Default environment. Overridden by the event's own `environment` field |
-| `ip` | string | No | Default IP address. Overridden by the event's own `ip` field |
-| `generateCorrelationId` | boolean | No | When `true`, generates a UUID v4 as `correlationid` if the event has none |
+| Option                  | Type        | Required | Description                                                                   |
+| ----------------------- | ----------- | -------- | ----------------------------------------------------------------------------- |
+| `snsClient`             | `SNSClient` | Yes      | A pre-constructed AWS SDK `SNSClient` instance. The caller owns its lifecycle |
+| `sns.topicArn`          | string      | Yes      | ARN of the SNS topic to publish to                                            |
+| `version`               | string      | No       | Default event schema version. Overridden by the event's own `version` field   |
+| `application`           | string      | No       | Default application name. Overridden by the event's own `application` field   |
+| `component`             | string      | No       | Default component name. Overridden by the event's own `component` field       |
+| `environment`           | string      | No       | Default environment. Overridden by the event's own `environment` field        |
+| `ip`                    | string      | No       | Default IP address. Overridden by the event's own `ip` field                  |
+| `generateCorrelationId` | boolean     | No       | When `true`, generates a UUID v4 as `correlationid` if the event has none     |
 
 ### Default precedence
 
@@ -127,15 +127,15 @@ For fields that can be defaulted, the order of precedence from lowest to highest
 
 **library default → config value → event value**
 
-| Field | Library default | Config override | Notes |
-|---|---|---|---|
-| `version` | `'1.0.0'` | `config.version` | |
-| `datetime` | `new Date().toISOString()` | — | Applied only when absent from event |
-| `correlationid` | — | `generateCorrelationId: true` generates a UUID | Applied only when absent from event |
-| `application` | — | `config.application` | |
-| `component` | — | `config.component` | |
-| `environment` | — | `config.environment` | |
-| `ip` | — | `config.ip` | Should only be used for services reporting their own IP address, ie Cron job or background service.  Not when handling requests from users or other services. |
+| Field           | Library default            | Config override                                | Notes                                                                                                                                                        |
+| --------------- | -------------------------- | ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `version`       | `'1.0.0'`                  | `config.version`                               |                                                                                                                                                              |
+| `datetime`      | `new Date().toISOString()` | —                                              | Applied only when absent from event                                                                                                                          |
+| `correlationid` | —                          | `generateCorrelationId: true` generates a UUID | Applied only when absent from event                                                                                                                          |
+| `application`   | —                          | `config.application`                           |                                                                                                                                                              |
+| `component`     | —                          | `config.component`                             |                                                                                                                                                              |
+| `environment`   | —                          | `config.environment`                           |                                                                                                                                                              |
+| `ip`            | —                          | `config.ip`                                    | Should only be used for services reporting their own IP address, ie Cron job or background service. Not when handling requests from users or other services. |
 
 ---
 
@@ -155,43 +155,43 @@ Other consumers should not import or depend on this directly — use `validateAu
 
 All events must satisfy the following schema (validated via Joi):
 
-| Field | Type | Required | Constraints |
-|---|---|---|---|
-| `correlationid` | string | Yes | max 50 chars |
-| `datetime` | ISO date string | Yes | |
-| `environment` | string | Yes | lowercase, max 20 chars |
-| `version` | string | Yes | max 10 chars |
-| `application` | string | Yes | max 30 chars |
-| `component` | string | Yes | max 30 chars |
-| `ip` | string | Yes | max 20 chars |
-| `user` | string | No | max 50 chars |
-| `sessionid` | string | No | max 50 chars |
-| `audit` | object or null | No* | See audit schema below |
-| `security` | object or null | No* | See security schema below |
+| Field           | Type            | Required | Constraints               |
+| --------------- | --------------- | -------- | ------------------------- |
+| `correlationid` | string          | Yes      | max 50 chars              |
+| `datetime`      | ISO date string | Yes      |                           |
+| `environment`   | string          | Yes      | lowercase, max 20 chars   |
+| `version`       | string          | Yes      | max 10 chars              |
+| `application`   | string          | Yes      | max 30 chars              |
+| `component`     | string          | Yes      | max 30 chars              |
+| `ip`            | string          | Yes      | max 20 chars              |
+| `user`          | string          | No       | max 50 chars              |
+| `sessionid`     | string          | No       | max 50 chars              |
+| `audit`         | object or null  | No*      | See audit schema below    |
+| `security`      | object or null  | No*      | See security schema below |
 
 \* At least one of `audit` or `security` must be present and non-null.
 
 ### `audit` object
 
-| Field | Type | Required | Constraints |
-|---|---|---|---|
-| `entities` | array | Yes | min 1 item |
-| `entities[].entity` | string | Yes | lowercase, max 120 chars |
-| `entities[].action` | string | Yes | lowercase, max 120 chars |
-| `entities[].entityid` | string | No | max 120 chars |
-| `accounts` | object | No | keys: `sbi`, `frn`, `vendor`, `trader`, `organisationId`, `crn`, `personId` |
-| `status` | string | No | max 120 chars |
-| `details` | object | No | free-form |
+| Field                 | Type   | Required | Constraints                                                                 |
+| --------------------- | ------ | -------- | --------------------------------------------------------------------------- |
+| `entities`            | array  | Yes      | min 1 item                                                                  |
+| `entities[].entity`   | string | Yes      | lowercase, max 120 chars                                                    |
+| `entities[].action`   | string | Yes      | lowercase, max 120 chars                                                    |
+| `entities[].entityid` | string | No       | max 120 chars                                                               |
+| `accounts`            | object | No       | keys: `sbi`, `frn`, `vendor`, `trader`, `organisationId`, `crn`, `personId` |
+| `status`              | string | No       | max 120 chars                                                               |
+| `details`             | object | No       | free-form                                                                   |
 
 ### `security` object
 
-| Field | Type | Required | Constraints |
-|---|---|---|---|
-| `pmccode` | string | Yes | max 4 chars (hyphens stripped) |
-| `priority` | integer | No | defaults to `0` |
-| `details.transactioncode` | string | No | max 4 chars |
-| `details.message` | string | No | max 120 chars |
-| `details.additionalinfo` | string | No | max 120 chars |
+| Field                     | Type    | Required | Constraints                    |
+| ------------------------- | ------- | -------- | ------------------------------ |
+| `pmccode`                 | string  | Yes      | max 4 chars (hyphens stripped) |
+| `priority`                | integer | No       | defaults to `0`                |
+| `details.transactioncode` | string  | No       | max 4 chars                    |
+| `details.message`         | string  | No       | max 120 chars                  |
+| `details.additionalinfo`  | string  | No       | max 120 chars                  |
 
 ---
 
