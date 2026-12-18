@@ -1,6 +1,7 @@
+import { globalIgnores } from 'eslint/config'
 import { neostandard, resolveIgnoresFromGitignore } from 'neostandard'
 
 export default [
-  { ignores: [...resolveIgnoresFromGitignore(), 'dist/**'] },
+  globalIgnores(resolveIgnoresFromGitignore()),
   ...neostandard()
 ]
