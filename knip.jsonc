@@ -1,0 +1,4 @@
+{
+  // Git hook setup and dynamically loaded logging transports.
+  "ignoreDependencies": ["husky"]
+}
