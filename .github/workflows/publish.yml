@@ -26,7 +26,11 @@ jobs:
           registry-url: 'https://registry.npmjs.org'
           package-manager-cache: false
 
-      - run: npm ci
+      - run: npm ci --ignore-scripts
+      - name: Audit dependencies
+        continue-on-error: true
+        run: npm audit --include=dev --audit-level=low
+
       - name: Code quality checks
         run: npm run check
       - run: npm run build
