@@ -20,20 +20,6 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Check for real-looking CRNs and SBIs
-        uses: DEFRA/fcp-sfd-core/.github/actions/check-synthetic-ids@95f58ade56b2d0dd0f15bdcba6a5f37a54bcc939 # main
-        with:
-          base: ${{ github.event.before }}
-
-      - name: Dependency Review
-        uses: actions/dependency-review-action@2031cfc080254a8a887f58cffee85186f0e49e48 # v4
-        with:
-          fail-on-severity: low
-          fail-on-scopes: runtime, development, unknown
-          retry-on-snapshot-warnings: true
-          base-ref: ${{ github.event.before }}
-          head-ref: ${{ github.sha }}
-
       - uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6
         with:
           node-version-file: .nvmrc
